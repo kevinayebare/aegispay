@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # AegisPay
 
 A hands-on fintech Big Data Engineering project.
@@ -19,4 +18,3 @@ Python | PostgreSQL | Docker | Kafka | Spark
 ## Status
 
 Under active development.
-EOF
