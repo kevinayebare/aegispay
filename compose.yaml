@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: aegispay-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: aegispay
+      POSTGRES_USER: aegispay
+      POSTGRES_PASSWORD: aegispay_local_dev
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/raw:/data:ro
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+
+    mem_limit: 1g
+    shm_size: 128mb
+
+volumes:
+  postgres_data:
+
