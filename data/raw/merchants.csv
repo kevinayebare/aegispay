@@ -1,0 +1,31 @@
+merchant_id,merchant_name,category
+MER-0001,Rice-Luna,groceries
+MER-0002,Davenport Inc,transport
+MER-0003,Ford-Ball,utilities
+MER-0004,Patel-Morrow,transport
+MER-0005,Murray and Sons,retail
+MER-0006,Lopez-Golden,retail
+MER-0007,Johnson Ltd,utilities
+MER-0008,Mendez-Mayer,hospitality
+MER-0009,Allen Inc,hospitality
+MER-0010,Wheeler Group,retail
+MER-0011,"Powers, Brennan and Sanchez",retail
+MER-0012,Morales and Sons,hospitality
+MER-0013,"Robinson, Shields and Brown",groceries
+MER-0014,"Holder, Young and Hendricks",hospitality
+MER-0015,"Flores, Harper and Chambers",transport
+MER-0016,Young-Walter,groceries
+MER-0017,"Boyd, Gutierrez and Hill",transport
+MER-0018,"Fry, Hobbs and Buck",retail
+MER-0019,"Shelton, Peters and Williams",groceries
+MER-0020,David-Powers,transport
+MER-0021,"Flores, Butler and Hernandez",transport
+MER-0022,White-Medina,groceries
+MER-0023,Atkinson LLC,utilities
+MER-0024,"Thomas, Ford and Brown",hospitality
+MER-0025,Faulkner-Grant,transport
+MER-0026,Price LLC,hospitality
+MER-0027,Rivera Inc,hospitality
+MER-0028,Boone-Davis,retail
+MER-0029,"Calderon, Williams and Bennett",hospitality
+MER-0030,"Morrison, Russo and Lopez",transport
