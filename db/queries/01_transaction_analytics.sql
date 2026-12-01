@@ -71,7 +71,7 @@ SELECT
 FROM daily_activity
 ORDER BY transaction_date;
 
---6. Inspect query performance by analysing execution plans
+--6. Inspect query performance by analyzing execution plans
 EXPLAIN ANALYZE
 SELECT *
 FROM transactions
