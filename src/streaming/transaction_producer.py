@@ -1,12 +1,12 @@
 
 import csv
 import json
+import time
 from pathlib import Path
 from kafka import KafkaProducer
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 INPUT_FILE = BASE_DIR / "data/raw/transactions.csv"
-TOPIC = "transactions"
 
 producer = KafkaProducer(
     bootstrap_servers=["localhost:9092"],
@@ -15,32 +15,31 @@ producer = KafkaProducer(
     acks="all"
 )
 
-errors = []
-sent = 0
+cycle = 0
 
 try:
-    with INPUT_FILE.open("r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    while True:
+        sent = 0
 
-        for row in reader:
-            # Keep transaction amounts numeric.
-            row["amount"] = int(row["amount"])
+        with INPUT_FILE.open("r", newline="", encoding="utf-8") as file:
+            for row in csv.DictReader(file):
+                row["amount"] = int(row["amount"])
 
-            future = producer.send(
-                TOPIC,
-                key=row["account_id"],
-                value=row
-            )
+                producer.send(
+                    "transactions",
+                    key=row["account_id"],
+                    value=row
+                )
+                sent += 1
+                time.sleep(0.001)
 
-            future.add_errback(errors.append)
-            sent += 1
+        producer.flush()
+        cycle += 1
+        print(f"Cycle {cycle}: published {sent:,} events")
 
-    producer.flush(timeout=60)
-
-    if errors:
-        raise RuntimeError(f"{len(errors)} messages failed")
-
-    print(f"Successfully published {sent:,} transaction events.")
+except KeyboardInterrupt:
+    print("\nProducer stopped.")
 
 finally:
+    producer.flush()
     producer.close()
