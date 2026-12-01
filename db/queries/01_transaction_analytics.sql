@@ -71,3 +71,13 @@ SELECT
 FROM daily_activity
 ORDER BY transaction_date;
 
+--6. Inspect query performance by analysing execution plans
+EXPLAIN ANALYZE
+SELECT *
+FROM transactions
+WHERE customer_id = 'CUST-00001';
+
+EXPLAIN ANALYZE
+SELECT *
+FROM transactions
+WHERE status = 'successful';
